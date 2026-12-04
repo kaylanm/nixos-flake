@@ -213,5 +213,7 @@
   services.openssh.enable = true;
   services.openssh.settings.X11Forwarding = true;
 
+  services.rex.enable = true;
+
   system.stateVersion = "23.11";
 }
