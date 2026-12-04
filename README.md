@@ -26,6 +26,15 @@ Use the same address pattern for the other servers. Omitting the socket path use
 Rex's separate personal server instead. Update the pinned release with
 `nix flake update rex`.
 
+Tono and Rex Rune are available in the app launcher on `auriga`, `elite1`, `elite2`, and
+`ryan-linux-pc`. On `elite2`, it can connect to the managed Rex socket when
+launched as Mike. For remote servers, use **Add Host…** with a Rex HTTPS endpoint.
+Tono currently supports Unix sockets and HTTP(S), so the SSH addresses above are
+for the Rex CLI.
+
+Rex Rune accepts the same SSH addresses as the Rex CLI. On `elite2`, add
+`unix:///run/rex/server.sock` in Rune to connect directly as Mike.
+
 [home-manager]: https://github.com/nix-community/home-manager
 [rfc-0140]: https://github.com/NixOS/rfcs/pull/140
 [sops-nix]: https://github.com/Mic92/sops-nix

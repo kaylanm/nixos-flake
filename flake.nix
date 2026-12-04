@@ -15,6 +15,8 @@
     rex.url = "https://pkgs.superlogical.com/rex/nix/snapshot.tar.gz";
     rex.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
+    rex-rune.url = "github:shuv1337/rex-rune/v0.16.2";
+
     home-manager.url = "github:nix-community/home-manager?ref=release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -71,6 +73,12 @@
         system:
         import ./pkgs {
           callPackage = nixpkgs.legacyPackages.${system}.callPackage;
+        }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          tono = nixpkgs-unstable.legacyPackages.${system}.callPackage ./pkgs/tono/package.nix { };
+        }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
+          inherit (inputs.rex-rune.packages.${system}) rex-rune;
         }
       );
 
