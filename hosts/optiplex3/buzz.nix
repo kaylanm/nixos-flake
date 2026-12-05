@@ -12,7 +12,7 @@ let
   runtime = "/run/buzz";
   podman = lib.getExe config.virtualisation.podman.package;
   images = {
-    relay.image = "ghcr.io/block/buzz:main@sha256:ccc0c6b6e26e9d2e69cb6c797fbeb67ff31d50fd7d795e91a323a29dae591628";
+    relay.image = "ghcr.io/block/buzz:main@sha256:5912db6b52eb1b4ef07f2ba004e6dfd69bdcf30f7a660dc90e43b4ac8a55ffde";
     initializer.image = "docker.io/pgsty/mc:RELEASE.2026-09-16T00-00-00Z@sha256:cfc83108c3abb371f8fb84d99c1fdc88f8c237e022409b0081fb7c0a3be634dd";
   };
   containerNames = [
